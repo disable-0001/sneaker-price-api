@@ -2,7 +2,7 @@
   "actorSpecification": 1,
   "name": "sneaker-resale-price-api",
   "title": "Sneaker Resale Price API (StockX, Alias)",
-  "description": "Get StockX and Alias (GOAT) resale prices per size by style code or barcode, through the barcodes.gg price API.",
+  "description": "Get StockX and Alias (GOAT) sneaker prices for each size by style code or UPC/EAN barcode. Lowest ask, highest bid and sales as JSON or CSV. No StockX account.",
   "version": "1.0",
   "buildTag": "latest",
   "input": "./input_schema.json",

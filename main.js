@@ -17,7 +17,7 @@ const { apiToken, styleCodes = [], barcodes = [], sites = 'all', currency = 'EUR
 
 if (!apiToken) {
     // Apify test runs have no token. Say so instead of a failed run.
-    await Actor.pushData({ notice: 'Set apiToken. Get a free trial token at https://barcodes.gg (100 calls, 7 days).' });
+    await Actor.pushData({ notice: 'Set apiToken. Get a token at https://barcodes.gg/pricing (test: 250 calls in 7 days, no payment method).' });
     await Actor.exit('No API token.');
 }
 

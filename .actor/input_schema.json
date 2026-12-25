@@ -6,7 +6,7 @@
     "apiToken": {
       "title": "barcodes.gg API token",
       "type": "string",
-      "description": "Token with the 'prices' ability, from https://barcodes.gg (free 7-day trial: 250 calls, no payment method).",
+      "description": "Token with the 'prices' ability, from https://barcodes.gg/pricing (test: 250 calls in 7 days, no payment method).",
       "editor": "textfield",
       "isSecret": true
     },
