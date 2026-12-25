@@ -19,5 +19,6 @@
       }
     }
   },
+  "readme": "../ACTOR.md",
   "dockerfile": "../Dockerfile"
 }

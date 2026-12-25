@@ -1,70 +1,113 @@
-# Sneaker Resale Price API: StockX and Alias (GOAT) prices per size
+# Sneaker Price API: StockX, GOAT (Alias) and eBay prices by SKU or barcode
 
-This Actor returns the resale prices of a sneaker for each size: the lowest ask, the highest bid and the sales on StockX, and the ask, the bid and the last sale on Alias (GOAT).
-Send a style code such as `DD1391-100`, or the UPC, EAN or GTIN barcode from the shoe box. You do not need a StockX seller account.
+A REST API for **sneaker prices per size**. Send a style code (SKU) such as `DZ5485-612`, or the UPC / EAN barcode from the shoe box.
+The API returns the lowest ask, the highest bid and the sales for each US, UK and EU size as JSON.
 
-The data comes from the [barcodes.gg sneaker price API](https://barcodes.gg/sneaker-price-api). Reactive Systems SL runs barcodes.gg and maintains this Actor.
+[Barcodes.gg](https://barcodes.gg/sneaker-price-api) runs the API. This repository is ours: it holds the documentation, examples in cURL, Python and Node.js, and the source of our [Apify Actor](https://apify.com/barcodesgg/sneaker-resale-price-api).
 
-## What can you do with it?
+- **StockX API alternative:** you do not need a StockX seller account or a StockX developer account to read prices.
+- **13 marketplaces:** StockX, Alias (GOAT), eBay, Laced, POIZON, Kaufland, Hypeboost, Kicks Crew, Limited Resell, Nordic Sneakers, Woovin, SneakerAsk and Sneak.
+- **Barcode to price:** one call goes from a UPC or EAN to the shoe, the size and the price of that size.
+- **Price history:** daily minimum, median and maximum ask for 1 to 365 days.
+- **eBay sold prices:** what a product sold for on 16 eBay sites.
 
-- Get the StockX price of a sneaker by SKU (style code) for every US, UK and EU size.
-- Get the price of one size: send the barcode of that size. The answer holds only that size.
-- Compare the StockX price with the Alias (GOAT) price for the same shoe and the same size.
-- Send a list of style codes and export one table to CSV, Excel or JSON.
-- Run the Actor on a schedule and keep a price record for your own stock.
+## Quick start
 
-## Input
+1. Create an account on [barcodes.gg](https://barcodes.gg/pricing). A new account can test the API with 250 calls in 7 days, without a payment method.
+2. Make a token with the ability "Resale Prices".
+3. Call the API:
 
-| Field | Meaning |
-|---|---|
-| `apiToken` | A barcodes.gg token with the `prices` ability. |
-| `styleCodes` | Style codes, for example `DD1391-100`. |
-| `barcodes` | The UPC, EAN or GTIN of one size. |
-| `sites` | `all`, `stockx` or `alias`. |
-| `currency` | Currency of the StockX prices, EUR by default. Alias prices are in USD. |
+```bash
+curl "https://barcodes.gg/api/v2/prices/DZ5485-612?sites=stockx,alias&currency=EUR&market=EU" \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Accept: application/json"
+```
+
+More examples: [examples/prices.py](examples/prices.py) (Python, no packages) and [examples/prices.mjs](examples/prices.mjs) (Node.js 18 or later).
+
+## Which endpoint do I need?
+
+| I have | I want | Endpoint |
+|---|---|---|
+| A style code (SKU) | Prices per size | `GET /api/v2/prices/{style_code}` |
+| A UPC or EAN barcode | The price of that size | `GET /api/v2/prices/barcode/{barcode}` |
+| Up to 25 style codes | Cached prices in one call | `POST /api/v2/prices/batch` |
+| A style code | Daily price history | `GET /api/v2/prices/history/{style_code}?days=90` |
+| A keyword, a style code or a barcode | eBay sold prices | `GET /api/v2/prices/sold?q=...` |
+| A UPC or EAN barcode | Name, brand, style code, colorway, size, images | `GET /api/v2/barcode/lookup/{barcode}?fields=*` |
+| A style code | The product | `GET /api/v2/product/lookup/sku/{style_code}` |
+
+The base URL is `https://barcodes.gg`. Each call needs the header `Authorization: Bearer YOUR_TOKEN`.
+
+## Parameters of the price endpoints
+
+| Parameter | Values | Default |
+|---|---|---|
+| `sites` | A comma list of marketplaces, or `all` | `all` |
+| `currency` | 30 currencies for StockX prices, for example `EUR`, `GBP`, `USD`. Alias prices are in USD | `EUR` |
+| `market` | StockX market: `EU`, or a country such as `GB` or `US`. At most 3 | `EU` |
+| `region` | Alias region, for example `EU`, `GB`, `US`, `global` | `EU` |
+| `consign` | `false`, `true` (StockX Flex, Alias consignment), `both` | `false` |
+| `fresh` | `auto` pulls a live price when the cache is older than 60 minutes. `cache` answers at once | `auto` |
+| `seller_level` | StockX seller level 1 to 5 for the payout estimate | `1` |
+
+## Example answer
+
+`GET /api/v2/prices/DZ5485-612?fresh=cache` on 22 December 2026, shortened to one size for each marketplace:
 
 ```json
 {
-  "apiToken": "YOUR_TOKEN",
-  "styleCodes": ["DZ5485-612"],
-  "sites": "all",
-  "currency": "EUR"
+  "error": false,
+  "results": {
+    "style_code": "DZ5485-612",
+    "as_of": "2026-12-22T17:15:35+00:00",
+    "sites": [
+      {
+        "site": "StockX", "currency": "EUR", "market": "EU", "is_consign": false,
+        "sizes": [
+          { "size": "9", "us": "9", "eu": "42 1/2", "uk": "8", "price": 259, "bid": 162, "sales": 147 }
+        ]
+      },
+      {
+        "site": "Alias", "currency": "USD", "region": "EU", "is_consign": false,
+        "sizes": [
+          { "size": "5", "us": "5", "eu": "37 1/2", "uk": "4.5", "ask": 220, "bid": 97, "last_sale": null, "sales": 2 }
+        ]
+      }
+    ]
+  }
 }
 ```
 
-## Output
+`price` (StockX) and `ask` (Alias) are the lowest ask. `sales` on StockX counts 90 days. Each size has its own `as_of` time.
 
-The dataset holds one row for each size and each marketplace. `asOf` is the time of each price. StockX rows for style code DZ5485-612 on 22 December 2026:
+## Cost
 
-| site | currency | us | eu | price (lowest ask) | bid | sales |
-|---|---|---|---|---|---|---|
-| StockX | EUR | 8 | 41 | 200 | 173 | 94 |
-| StockX | EUR | 9 | 42 1/2 | 259 | 162 | 147 |
-| StockX | EUR | 10 | 44 | 270 | 187 | 165 |
-
-Alias rows have `ask`, `bid` and `lastSale` in USD.
-
-## What does it cost?
-
-The Actor has no price of its own. You pay the normal Apify platform usage. Each style code or barcode with an answer uses one call of your barcodes.gg plan.
-A new barcodes.gg account can test the API with 250 calls in 7 days, without a payment method. Paid plans start at EUR 19 a month for 6,000 calls. See the [plans](https://barcodes.gg/pricing).
+One answered request costs one call. A request without prices costs nothing. Paid plans start at EUR 19 a month for 6,000 calls: [plans](https://barcodes.gg/pricing).
 
 ## Questions
 
-**Is this an alternative to the StockX API?** The official StockX API asks for a StockX developer account. This Actor needs only a barcodes.gg token. It reads prices. It does not create listings or orders.
+**Is there a StockX API for prices without a seller account?**
+Yes. This API returns StockX asks, bids and sales by style code with only a Barcodes.gg token. It reads prices. It cannot create StockX listings or orders. For that, use the official StockX API.
 
-**Can I search by barcode?** Yes. Put the UPC or EAN from the box label in `barcodes`. The API finds the shoe and the size of that barcode.
+**Is there a GOAT API?**
+The API returns the prices of Alias, the seller app of GOAT, in USD and per region.
 
-**Which other marketplaces are there?** This Actor returns StockX and Alias. The [barcodes.gg price API](https://barcodes.gg/sneaker-price-api) also returns Laced, eBay, Poizon and more.
+**Can I get a sneaker price from a barcode?**
+Yes. `GET /api/v2/prices/barcode/{barcode}` returns only the size of that barcode.
 
-**Can an AI assistant use it?** Yes. Use the Apify MCP server with this Actor, or the [barcodes.gg MCP server](https://barcodes.gg/mcp-server) for barcode and style code lookups without an account.
+**Can an AI assistant use it?**
+Yes. The MCP server at `https://barcodes.gg/mcp` works in Claude, ChatGPT, Cursor and VS Code: [barcodes-gg-mcp](https://github.com/disable-0001/barcodes-gg-mcp).
 
-**How fresh is a price?** Read `asOf` in each row.
+**Can I use it without code?**
+Yes. The [Apify Actor](https://apify.com/barcodesgg/sneaker-resale-price-api) exports the prices to CSV or Excel. Its text is in [ACTOR.md](ACTOR.md).
 
-## Docs
+## More
 
-- [Resale prices documentation](https://barcodes.gg/guide/docs/api-instructions/resale-prices/)
-- [OpenAPI specification](https://barcodes.gg/openapi.json)
-- Questions: mail@barcodes.gg
+- [Documentation of the price endpoints](https://barcodes.gg/guide/docs/api-instructions/resale-prices/)
+- [OpenAPI 3.1 specification](https://barcodes.gg/openapi.json)
+- [TypeScript SDK](https://www.npmjs.com/package/@barcodesgg/sdk)
+- [Free barcode lookup](https://barcodes.gg/sneaker-barcode-lookup)
+- Questions: open an issue or write to mail@barcodes.gg
 
-StockX, Alias and GOAT are names of their owners. This Actor is not connected to them.
+StockX, GOAT, Alias and the other marketplace names belong to their owners. Barcodes.gg is not connected to them.
