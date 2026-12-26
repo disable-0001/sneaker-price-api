@@ -111,6 +111,7 @@ Yes. The [Apify Actor](https://apify.com/barcodesgg/sneaker-resale-price-api) ex
 - [OpenAPI 3.1 specification](https://barcodes.gg/openapi.json)
 - [TypeScript SDK](https://www.npmjs.com/package/@barcodesgg/sdk)
 - [barcode-validator](https://github.com/disable-0001/barcode-validator): check and repair a list of UPC and EAN codes before you ask for prices
+- [sneaker-resale-data](https://github.com/disable-0001/sneaker-resale-data): open CSV tables on StockX asks against retail, size premium and retail prices
 - [Free barcode lookup](https://barcodes.gg/sneaker-barcode-lookup)
 - Questions: open an issue or write to mail@barcodes.gg
 
