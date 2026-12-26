@@ -109,7 +109,8 @@ Yes. The [Apify Actor](https://apify.com/barcodesgg/sneaker-resale-price-api) ex
 
 - [Documentation of the price endpoints](https://barcodes.gg/guide/docs/api-instructions/resale-prices/)
 - [OpenAPI 3.1 specification](https://barcodes.gg/openapi.json)
-- [TypeScript SDK](https://www.npmjs.com/package/@barcodesgg/sdk)
+- [TypeScript SDK](https://github.com/Murked/barcodes-js-sdk): `npm install github:Murked/barcodes-js-sdk`
+- [Go client](https://github.com/disable-0001/barcodes-gg-go) and [PHP client](https://github.com/disable-0001/barcodes-gg-php): barcodes, resale prices and eBay sold prices
 - [barcode-validator](https://github.com/disable-0001/barcode-validator): check and repair a list of UPC and EAN codes before you ask for prices
 - [sneaker-resale-data](https://github.com/disable-0001/sneaker-resale-data): open CSV tables on StockX asks against retail, size premium and retail prices
 - [Free barcode lookup](https://barcodes.gg/sneaker-barcode-lookup)
