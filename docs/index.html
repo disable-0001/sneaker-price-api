@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sneaker price API: cost calculator for StockX and GOAT prices</title>
+<meta name="description" content="Enter how many sneakers you check and see the calls and the monthly plan at five sneaker price APIs with StockX and GOAT prices. Plans read on 26 December 2026.">
+<link rel="canonical" href="https://disable-0001.github.io/sneaker-price-api/">
+<link rel="alternate" hreflang="en" href="https://disable-0001.github.io/sneaker-price-api/">
+<link rel="alternate" hreflang="es" href="https://disable-0001.github.io/sneaker-price-api/es/">
+<link rel="alternate" hreflang="de" href="https://disable-0001.github.io/sneaker-price-api/de/">
+<link rel="alternate" hreflang="x-default" href="https://disable-0001.github.io/sneaker-price-api/">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Sneaker price API: cost calculator for StockX and GOAT prices","url":"https://disable-0001.github.io/sneaker-price-api/","description":"Enter how many sneakers you check and see the calls and the monthly plan at five sneaker price APIs with StockX and GOAT prices. Plans read on 26 December 2026.","inLanguage":"en","applicationCategory":"DeveloperApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"creator":{"@type":"Organization","name":"Barcodes.gg","url":"https://barcodes.gg/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which sneaker price API fits, and what does it cost?","acceptedAnswer":{"@type":"Answer","text":"StockX has an official API for its own sellers. For prices without a seller account you need a service of a third party. This page compares five that publish their plans. The cost depends on how they count: some count one call for each marketplace, some count credits. This calculator does the count. We make one of the five, Barcodes.gg, so check the plan at the provider before you choose."}},{"@type":"Question","name":"Does StockX have a public API for prices?","acceptedAnswer":{"@type":"Answer","text":"StockX has a developer portal for sellers who ask for access. It is made for your own listings and orders. It is not an open price feed."}},{"@type":"Question","name":"Does GOAT have a public API?","acceptedAnswer":{"@type":"Answer","text":"GOAT has no open price API. Its seller app Alias has an API for sellers. The services in this table return GOAT or Alias prices without a seller account."}},{"@type":"Question","name":"Can I test an API without payment?","acceptedAnswer":{"@type":"Answer","text":"Yes. Packet, Retailed.io, SellerComps and SoleFetch have a small free plan each month. Barcodes.gg gives a new account 250 calls in 7 days without a payment method."}},{"@type":"Question","name":"How often do I need to check a price?","acceptedAnswer":{"@type":"Answer","text":"It depends on the job. The value of a stock list needs one check a day at most. A tool that changes your prices needs more. For a purchase, check at that moment. One check a day is 30 a month for each sneaker, and one check an hour is 720."}}]}]</script>
+</head>
+<body>
+<nav><b>English</b> <a href="es/" lang="es" hreflang="es">Español</a> <a href="de/" lang="de" hreflang="de">Deutsch</a></nav>
+<main>
+<h1>Which sneaker price API fits, and what does it cost?</h1>
+<p>StockX has an official API for its own sellers. For prices without a seller account you need a service of a third party. This page compares five that publish their plans. The cost depends on how they count: some count one call for each marketplace, some count credits. This calculator does the count. We make one of the five, Barcodes.gg, so check the plan at the provider before you choose.</p>
+<form id="f" onsubmit="return false">
+<label>Number of sneakers (style codes)<input name="n" type="number" min="1" max="1000000" value="500"></label>
+<label>Price checks for each sneaker in a month<input name="k" type="number" min="1" max="1000" value="30"></label>
+<label>Marketplaces<select name="s"><option value="stockx,goat">StockX and GOAT</option><option value="stockx">StockX only</option><option value="goat">GOAT only</option></select></label>
+<label>Age of the price<select name="a"><option value="">Live</option><option value="1">At most 24 hours old</option></select></label>
+</form>
+<div class="scroll"><table aria-live="polite"><thead><tr><th>Provider</th><th class="h">Calls or credits a month</th><th>Smallest plan</th><th class="h">Price a month</th></tr></thead><tbody id="t"><tr><td><a href="https://barcodes.gg/pricing">Barcodes.gg</a></td><td class="n">15,000</td><td>up to 30,000</td><td class="n">€49</td></tr><tr><td><a href="https://pckt.sh/pricing">Packet</a></td><td class="n">30,000</td><td>up to 50,000</td><td class="n">$39</td></tr><tr><td><a href="https://www.retailed.io/datasources/pricing">Retailed.io</a></td><td class="n">60,000</td><td>up to 110,000</td><td class="n">$249</td></tr><tr><td><a href="https://sellercomps.com/pricing">SellerComps</a></td><td class="n">30,000</td><td>up to 40,000</td><td class="n">$59.99</td></tr><tr><td><a href="https://solefetch.com">SoleFetch</a></td><td class="n">–</td><td>StockX not documented</td><td class="n">–</td></tr></tbody></table></div>
+<p class="note">How we count: Barcodes.gg answers StockX and GOAT (from Alias, the seller app of GOAT) in one call. Packet counts 1 credit for a live call to one marketplace and 0.3 to 0.5 for a cached one; we use 0.4, its figure for a StockX product. Retailed.io counts 2 credits for a live answer and 1 for a cached answer. SellerComps counts one request for each marketplace. SoleFetch documents GOAT and Alias prices, and we could not verify StockX. Prices are in the currency of each provider, for monthly payment, read on 26 December 2026.</p>
+<h2>What the price does not show</h2>
+<div class="scroll"><table><tr><th>Question</th><th>Answer</th></tr><tr><td>I start from a barcode and need the price of that size</td><td>Barcodes.gg takes the UPC or EAN in the price call and returns only that size.</td></tr><tr><td>I need each single StockX sale</td><td>Packet, Retailed.io and SellerComps have calls for StockX sales. Barcodes.gg returns asks, bids, the number of sales and a price history by day.</td></tr><tr><td>I need more marketplaces than StockX and GOAT</td><td>Barcodes.gg covers 13, for example Laced, POIZON, Kaufland and eBay. Packet lists 16 sources, for example KREAM and Novelship.</td></tr><tr><td>I want to list or sell on StockX</td><td>None of the five. Use the <a href="https://developer.stockx.com/">official StockX API</a> with your seller account.</td></tr><tr><td>I used KicksDB</td><td>KicksDB takes no new accounts. Its team now runs Packet.</td></tr></table></div>
+<h2>One request, one answer</h2>
+<p>This call returns the lowest ask and the highest bid for each size on StockX and on Alias:</p>
+<pre>curl &quot;https://barcodes.gg/api/v2/prices/DZ5485-612?sites=stockx,alias&amp;currency=EUR&amp;market=EU&quot; \
+  -H &quot;Authorization: Bearer YOUR_TOKEN&quot; \
+  -H &quot;Accept: application/json&quot;</pre>
+<h2>Questions</h2>
+<h3>Does StockX have a public API for prices?</h3>
+<p>StockX has a developer portal for sellers who ask for access. It is made for your own listings and orders. It is not an open price feed.</p>
+<h3>Does GOAT have a public API?</h3>
+<p>GOAT has no open price API. Its seller app Alias has an API for sellers. The services in this table return GOAT or Alias prices without a seller account.</p>
+<h3>Can I test an API without payment?</h3>
+<p>Yes. Packet, Retailed.io, SellerComps and SoleFetch have a small free plan each month. Barcodes.gg gives a new account 250 calls in 7 days without a payment method.</p>
+<h3>How often do I need to check a price?</h3>
+<p>It depends on the job. The value of a stock list needs one check a day at most. A tool that changes your prices needs more. For a purchase, check at that moment. One check a day is 30 a month for each sneaker, and one check an hour is 720.</p>
+<ul><li><a href="https://barcodes.gg/compare/best-sneaker-price-api">Comparison of 11 sneaker price APIs with sources</a></li><li><a href="https://barcodes.gg/guide/docs/api-instructions/resale-prices/">Documentation of the Barcodes.gg price endpoints</a></li><li><a href="https://github.com/disable-0001/sneaker-price-api">Examples in Python and Node.js</a></li><li><a href="https://github.com/disable-0001/stockx-goat-price-compare">Script: StockX and GOAT asks for each size side by side</a></li><li><a href="https://disable-0001.github.io/ebay-sold-prices-api/">How to get eBay sold prices with an API</a></li></ul>
+</main>
+<footer><p>Made by <a href="https://barcodes.gg/">Barcodes.gg</a>. The names of the providers and marketplaces belong to their owners. Barcodes.gg is not connected to them. <a href="https://github.com/disable-0001/sneaker-price-api">GitHub</a></p></footer>
+<script type="module">
+import { compare } from "./plans.js";
+const f = document.getElementById("f"), w = {"none":"StockX not documented","over":"more than the largest plan","unl":"unlimited","free":"Free plan","up":"up to"}, l = "en";
+function rows(list, l, w) {
+  const num = (x) => new Intl.NumberFormat(l, { useGrouping: "always" }).format(x);
+  return list.map((p) => {
+    const plan = p.units === null ? w.none : !p.plan ? w.over : p.plan[1] === Infinity ? w.unl : (p.plan[0] ? "" : w.free + ", ") + w.up + " " + num(p.plan[1]);
+    const price = p.plan ? new Intl.NumberFormat(l, { style: "currency", currency: p.cur, minimumFractionDigits: p.plan[0] % 1 ? 2 : 0, maximumFractionDigits: 2 }).format(p.plan[0]) : "–";
+    return `<tr><td><a href="${p.url}">${p.name}</a></td><td class="n">${p.units === null ? "–" : num(p.units)}</td><td>${plan}</td><td class="n">${price}</td></tr>`;
+  }).join("");
+}
+f.addEventListener("input", () => {
+  const n = Math.floor(f.n.valueAsNumber), k = Math.floor(f.k.valueAsNumber);
+  if (n > 0 && k > 0) document.getElementById("t").innerHTML = rows(compare(n * k, f.s.value.split(","), !!f.a.value), l, w);
+});
+</script>
+</body>
+</html>

@@ -11,6 +11,8 @@ The API returns the lowest ask, the highest bid and the sales for each US, UK an
 - **Price history:** daily minimum, median and maximum ask for 1 to 365 days.
 - **eBay sold prices:** what any product sold for on 16 eBay sites, with the median, the units sold and the sell-through. Examples: [ebay-sold-prices-api](https://github.com/disable-0001/ebay-sold-prices-api).
 
+**Cost calculator:** [Which sneaker price API fits, and what does it cost?](https://disable-0001.github.io/sneaker-price-api/) compares the monthly plans of five services for your number of sneakers. Also in [Spanish](https://disable-0001.github.io/sneaker-price-api/es/) and [German](https://disable-0001.github.io/sneaker-price-api/de/).
+
 ## Quick start
 
 1. Create an account on [barcodes.gg](https://barcodes.gg/pricing). A new account can test the API with 250 calls in 7 days, without a payment method.

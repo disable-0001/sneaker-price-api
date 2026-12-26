@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API de precios de zapatillas: calcula el coste con StockX y GOAT</title>
+<meta name="description" content="Indica cuántas zapatillas consultas y mira las llamadas y el plan mensual de cinco API con precios de StockX y GOAT. Planes leídos el 26 de diciembre de 2026.">
+<link rel="canonical" href="https://disable-0001.github.io/sneaker-price-api/es/">
+<link rel="alternate" hreflang="en" href="https://disable-0001.github.io/sneaker-price-api/">
+<link rel="alternate" hreflang="es" href="https://disable-0001.github.io/sneaker-price-api/es/">
+<link rel="alternate" hreflang="de" href="https://disable-0001.github.io/sneaker-price-api/de/">
+<link rel="alternate" hreflang="x-default" href="https://disable-0001.github.io/sneaker-price-api/">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"API de precios de zapatillas: calcula el coste con StockX y GOAT","url":"https://disable-0001.github.io/sneaker-price-api/es/","description":"Indica cuántas zapatillas consultas y mira las llamadas y el plan mensual de cinco API con precios de StockX y GOAT. Planes leídos el 26 de diciembre de 2026.","inLanguage":"es","applicationCategory":"DeveloperApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"creator":{"@type":"Organization","name":"Barcodes.gg","url":"https://barcodes.gg/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué API de precios de zapatillas me conviene y cuánto cuesta?","acceptedAnswer":{"@type":"Answer","text":"StockX tiene una API oficial para sus propios vendedores. Para ver precios sin cuenta de vendedor hace falta un servicio externo. Aquí comparamos cinco que publican sus planes. El coste depende de cómo cuentan: unos cuentan una llamada por cada marketplace y otros cuentan créditos. Esta calculadora hace la cuenta. Una de las cinco, Barcodes.gg, es nuestra, así que comprueba el plan en la web de cada proveedor antes de elegir."}},{"@type":"Question","name":"¿StockX tiene una API pública de precios?","acceptedAnswer":{"@type":"Answer","text":"StockX tiene un portal de desarrolladores para vendedores que piden acceso. Sirve para tus propios anuncios y pedidos. No es una fuente abierta de precios."}},{"@type":"Question","name":"¿GOAT tiene una API pública?","acceptedAnswer":{"@type":"Answer","text":"GOAT no tiene una API abierta de precios. Alias, su app para vendedores, tiene una API para vendedores. Los servicios de esta tabla devuelven precios de GOAT o Alias sin cuenta de vendedor."}},{"@type":"Question","name":"¿Puedo probar una API sin pagar?","acceptedAnswer":{"@type":"Answer","text":"Sí. Packet, Retailed.io, SellerComps y SoleFetch tienen un pequeño plan gratuito cada mes. Barcodes.gg da a cada cuenta nueva 250 llamadas en 7 días sin método de pago."}},{"@type":"Question","name":"¿Cada cuánto conviene consultar un precio?","acceptedAnswer":{"@type":"Answer","text":"Depende del uso. Para valorar un inventario basta como mucho una consulta al día. Una herramienta que cambia tus precios necesita más. Para una compra, consulta en ese momento. Una consulta al día son 30 al mes por zapatilla, y una por hora son 720."}}]}]</script>
+</head>
+<body>
+<nav><a href=".././" lang="en" hreflang="en">English</a> <b>Español</b> <a href="../de/" lang="de" hreflang="de">Deutsch</a></nav>
+<main>
+<h1>¿Qué API de precios de zapatillas me conviene y cuánto cuesta?</h1>
+<p>StockX tiene una API oficial para sus propios vendedores. Para ver precios sin cuenta de vendedor hace falta un servicio externo. Aquí comparamos cinco que publican sus planes. El coste depende de cómo cuentan: unos cuentan una llamada por cada marketplace y otros cuentan créditos. Esta calculadora hace la cuenta. Una de las cinco, Barcodes.gg, es nuestra, así que comprueba el plan en la web de cada proveedor antes de elegir.</p>
+<form id="f" onsubmit="return false">
+<label>Número de zapatillas (referencias)<input name="n" type="number" min="1" max="1000000" value="500"></label>
+<label>Consultas de precio por zapatilla al mes<input name="k" type="number" min="1" max="1000" value="30"></label>
+<label>Marketplaces<select name="s"><option value="stockx,goat">StockX y GOAT</option><option value="stockx">Solo StockX</option><option value="goat">Solo GOAT</option></select></label>
+<label>Antigüedad del precio<select name="a"><option value="">En vivo</option><option value="1">Como máximo 24 horas</option></select></label>
+</form>
+<div class="scroll"><table aria-live="polite"><thead><tr><th>Proveedor</th><th class="h">Llamadas o créditos al mes</th><th>Plan más pequeño</th><th class="h">Precio al mes</th></tr></thead><tbody id="t"><tr><td><a href="https://barcodes.gg/pricing">Barcodes.gg</a></td><td class="n">15.000</td><td>hasta 30.000</td><td class="n">49 €</td></tr><tr><td><a href="https://pckt.sh/pricing">Packet</a></td><td class="n">30.000</td><td>hasta 50.000</td><td class="n">39 US$</td></tr><tr><td><a href="https://www.retailed.io/datasources/pricing">Retailed.io</a></td><td class="n">60.000</td><td>hasta 110.000</td><td class="n">249 US$</td></tr><tr><td><a href="https://sellercomps.com/pricing">SellerComps</a></td><td class="n">30.000</td><td>hasta 40.000</td><td class="n">59,99 US$</td></tr><tr><td><a href="https://solefetch.com">SoleFetch</a></td><td class="n">–</td><td>StockX no documentado</td><td class="n">–</td></tr></tbody></table></div>
+<p class="note">Cómo contamos: Barcodes.gg responde con StockX y GOAT (a través de Alias, la app de vendedores de GOAT) en una sola llamada. Packet cuenta 1 crédito por cada llamada en vivo a un marketplace y entre 0,3 y 0,5 por una guardada; usamos 0,4, su cifra para un producto de StockX. Retailed.io cuenta 2 créditos por una respuesta en vivo y 1 por una guardada. SellerComps cuenta una petición por marketplace. SoleFetch documenta precios de GOAT y Alias, y no pudimos verificar StockX. Los precios están en la moneda de cada proveedor, con pago mensual, leídos el 26 de diciembre de 2026.</p>
+<h2>Lo que el precio no dice</h2>
+<div class="scroll"><table><tr><th>Pregunta</th><th>Respuesta</th></tr><tr><td>Tengo un código de barras y quiero el precio de esa talla</td><td>Barcodes.gg acepta el UPC o EAN en la consulta de precio y devuelve solo esa talla.</td></tr><tr><td>Necesito cada venta de StockX por separado</td><td>Packet, Retailed.io y SellerComps tienen llamadas para las ventas de StockX. Barcodes.gg devuelve precios de venta, ofertas de compra, número de ventas y un historial de precios por día.</td></tr><tr><td>Necesito más marketplaces que StockX y GOAT</td><td>Barcodes.gg cubre 13, por ejemplo Laced, POIZON, Kaufland y eBay. Packet indica 16 fuentes, por ejemplo KREAM y Novelship.</td></tr><tr><td>Quiero publicar o vender en StockX</td><td>Ninguna de las cinco. Usa la <a href="https://developer.stockx.com/">API oficial de StockX</a> con tu cuenta de vendedor.</td></tr><tr><td>Usaba KicksDB</td><td>KicksDB ya no acepta cuentas nuevas. Su equipo lleva ahora Packet.</td></tr></table></div>
+<h2>Una petición, una respuesta</h2>
+<p>Esta llamada devuelve el precio más bajo y la oferta de compra más alta de cada talla en StockX y en Alias:</p>
+<pre>curl &quot;https://barcodes.gg/api/v2/prices/DZ5485-612?sites=stockx,alias&amp;currency=EUR&amp;market=EU&quot; \
+  -H &quot;Authorization: Bearer YOUR_TOKEN&quot; \
+  -H &quot;Accept: application/json&quot;</pre>
+<h2>Preguntas</h2>
+<h3>¿StockX tiene una API pública de precios?</h3>
+<p>StockX tiene un portal de desarrolladores para vendedores que piden acceso. Sirve para tus propios anuncios y pedidos. No es una fuente abierta de precios.</p>
+<h3>¿GOAT tiene una API pública?</h3>
+<p>GOAT no tiene una API abierta de precios. Alias, su app para vendedores, tiene una API para vendedores. Los servicios de esta tabla devuelven precios de GOAT o Alias sin cuenta de vendedor.</p>
+<h3>¿Puedo probar una API sin pagar?</h3>
+<p>Sí. Packet, Retailed.io, SellerComps y SoleFetch tienen un pequeño plan gratuito cada mes. Barcodes.gg da a cada cuenta nueva 250 llamadas en 7 días sin método de pago.</p>
+<h3>¿Cada cuánto conviene consultar un precio?</h3>
+<p>Depende del uso. Para valorar un inventario basta como mucho una consulta al día. Una herramienta que cambia tus precios necesita más. Para una compra, consulta en ese momento. Una consulta al día son 30 al mes por zapatilla, y una por hora son 720.</p>
+<ul><li><a href="https://barcodes.gg/es/api-precios-zapatillas">API de precios de zapatillas de Barcodes.gg</a></li><li><a href="https://barcodes.gg/compare/best-sneaker-price-api">Comparación de 11 API con fuentes (en inglés)</a></li><li><a href="https://barcodes.gg/guide/docs/api-instructions/resale-prices/">Documentación de los endpoints de precios (en inglés)</a></li><li><a href="https://github.com/disable-0001/sneaker-price-api">Ejemplos en Python y Node.js</a></li><li><a href="https://github.com/disable-0001/stockx-goat-price-compare">Script: precios de StockX y GOAT por talla (en inglés)</a></li></ul>
+</main>
+<footer><p>Hecho por <a href="https://barcodes.gg/">Barcodes.gg</a>. Los nombres de los proveedores y marketplaces son de sus propietarios. Barcodes.gg no está vinculado a ellos. <a href="https://github.com/disable-0001/sneaker-price-api">GitHub</a></p></footer>
+<script type="module">
+import { compare } from "../plans.js";
+const f = document.getElementById("f"), w = {"none":"StockX no documentado","over":"supera el plan más grande","unl":"sin límite","free":"Plan gratuito","up":"hasta"}, l = "es";
+function rows(list, l, w) {
+  const num = (x) => new Intl.NumberFormat(l, { useGrouping: "always" }).format(x);
+  return list.map((p) => {
+    const plan = p.units === null ? w.none : !p.plan ? w.over : p.plan[1] === Infinity ? w.unl : (p.plan[0] ? "" : w.free + ", ") + w.up + " " + num(p.plan[1]);
+    const price = p.plan ? new Intl.NumberFormat(l, { style: "currency", currency: p.cur, minimumFractionDigits: p.plan[0] % 1 ? 2 : 0, maximumFractionDigits: 2 }).format(p.plan[0]) : "–";
+    return `<tr><td><a href="${p.url}">${p.name}</a></td><td class="n">${p.units === null ? "–" : num(p.units)}</td><td>${plan}</td><td class="n">${price}</td></tr>`;
+  }).join("");
+}
+f.addEventListener("input", () => {
+  const n = Math.floor(f.n.valueAsNumber), k = Math.floor(f.k.valueAsNumber);
+  if (n > 0 && k > 0) document.getElementById("t").innerHTML = rows(compare(n * k, f.s.value.split(","), !!f.a.value), l, w);
+});
+</script>
+</body>
+</html>

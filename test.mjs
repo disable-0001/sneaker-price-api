@@ -1,0 +1,10 @@
+import assert from "node:assert/strict";
+import { compare } from "./docs/plans.js";
+const at = (n, s) => Object.fromEntries(compare(n, s).map((p) => [p.name, [p.units, p.plan && p.plan[0]]]));
+const a = at(10000, ["stockx", "goat"]);
+assert.deepEqual(a, { "Barcodes.gg": [10000, 49], Packet: [20000, 39], "Retailed.io": [40000, 99], SellerComps: [20000, 59.99], SoleFetch: [null, null] });
+assert.deepEqual(at(3000, ["goat"]).SoleFetch, [3000, 19]);
+assert.deepEqual(at(3001, ["goat"]).SoleFetch, [3001, 49]);
+assert.deepEqual(at(600000, ["stockx"])["Barcodes.gg"], [600000, null]);
+assert.deepEqual(compare(10000, ["stockx", "goat"], true).map((p) => p.units), [10000, 8000, 20000, 20000, null]);
+console.log("ok");
