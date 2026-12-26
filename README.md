@@ -9,7 +9,7 @@ The API returns the lowest ask, the highest bid and the sales for each US, UK an
 - **13 marketplaces:** StockX, Alias (GOAT), eBay, Laced, POIZON, Kaufland, Hypeboost, Kicks Crew, Limited Resell, Nordic Sneakers, Woovin, SneakerAsk and Sneak.
 - **Barcode to price:** one call goes from a UPC or EAN to the shoe, the size and the price of that size.
 - **Price history:** daily minimum, median and maximum ask for 1 to 365 days.
-- **eBay sold prices:** what a product sold for on 16 eBay sites.
+- **eBay sold prices:** what any product sold for on 16 eBay sites, with the median, the units sold and the sell-through. Examples: [ebay-sold-prices-api](https://github.com/disable-0001/ebay-sold-prices-api).
 
 ## Quick start
 
@@ -96,6 +96,9 @@ The API returns the prices of Alias, the seller app of GOAT, in USD and per regi
 **Can I get a sneaker price from a barcode?**
 Yes. `GET /api/v2/prices/barcode/{barcode}` returns only the size of that barcode.
 
+**Can I get eBay sold prices, not only asking prices?**
+Yes. `GET /api/v2/prices/sold` searches the eBay sold listings by keyword, style code or barcode, up to 3 years back. For one size of a shoe, send `style_code=DD1391-100&size=US 10`. The repository [ebay-sold-prices-api](https://github.com/disable-0001/ebay-sold-prices-api) has tested scripts for one item and for a CSV list.
+
 **Can an AI assistant use it?**
 Yes. The MCP server at `https://barcodes.gg/mcp` works in Claude, ChatGPT, Cursor and VS Code: [barcodes-gg-mcp](https://github.com/disable-0001/barcodes-gg-mcp).
 
@@ -107,6 +110,7 @@ Yes. The [Apify Actor](https://apify.com/barcodesgg/sneaker-resale-price-api) ex
 - [Documentation of the price endpoints](https://barcodes.gg/guide/docs/api-instructions/resale-prices/)
 - [OpenAPI 3.1 specification](https://barcodes.gg/openapi.json)
 - [TypeScript SDK](https://www.npmjs.com/package/@barcodesgg/sdk)
+- [barcode-validator](https://github.com/disable-0001/barcode-validator): check and repair a list of UPC and EAN codes before you ask for prices
 - [Free barcode lookup](https://barcodes.gg/sneaker-barcode-lookup)
 - Questions: open an issue or write to mail@barcodes.gg
 
