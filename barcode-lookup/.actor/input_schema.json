@@ -1,0 +1,11 @@
+{
+  "title": "Barcode lookup input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "apiToken": { "title": "barcodes.gg API token", "type": "string", "editor": "textfield", "isSecret": true,
+      "description": "Token with the 'lookup-barcode' ability, from https://barcodes.gg/pricing (test: 250 calls in 7 days, no payment method)." },
+    "barcodes": { "title": "Barcodes", "type": "array", "editor": "stringList", "prefill": ["194502875980", "0195245980597"],
+      "description": "UPC, EAN or GTIN codes of sneakers and streetwear, 8 to 15 digits, one per line. Spaces, hyphens and duplicates are removed. A code without a match costs no call." }
+  }
+}

@@ -105,7 +105,7 @@ Yes. `GET /api/v2/prices/sold` searches the eBay sold listings by keyword, style
 Yes. The MCP server at `https://barcodes.gg/mcp` works in Claude, ChatGPT, Cursor and VS Code: [barcodes-gg-mcp](https://github.com/disable-0001/barcodes-gg-mcp).
 
 **Can I use it without code?**
-Yes. The [Apify Actor](https://apify.com/barcodesgg/sneaker-resale-price-api) exports the prices to CSV or Excel. Its text is in [ACTOR.md](ACTOR.md).
+Yes. The [Apify Actor](https://apify.com/barcodesgg/sneaker-resale-price-api) exports the prices to CSV or Excel. Its text is in [ACTOR.md](ACTOR.md). The [barcode lookup Actor](https://apify.com/barcodesgg/sneaker-barcode-lookup) turns a list of UPC or EAN codes into style codes and sizes (source: [barcode-lookup](barcode-lookup)).
 
 ## More
 

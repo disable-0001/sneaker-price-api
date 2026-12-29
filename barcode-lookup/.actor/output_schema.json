@@ -1,0 +1,7 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Barcode lookup",
+  "properties": {
+    "products": { "type": "string", "title": "Products", "template": "{{links.apiDefaultDatasetUrl}}/items" }
+  }
+}
