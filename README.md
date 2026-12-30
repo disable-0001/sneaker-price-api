@@ -112,6 +112,7 @@ Yes. The [Apify Actor](https://apify.com/barcodesgg/sneaker-resale-price-api) ex
 - [Documentation of the price endpoints](https://barcodes.gg/guide/docs/api-instructions/resale-prices/)
 - [OpenAPI 3.1 specification](https://barcodes.gg/openapi.json)
 - Clients for [Python](https://github.com/disable-0001/barcodes-gg-python), [Ruby](https://github.com/disable-0001/barcodes-gg-ruby), [Go](https://github.com/disable-0001/barcodes-gg-go), [Rust](https://github.com/disable-0001/barcodes-gg-rust), [PHP](https://github.com/disable-0001/barcodes-gg-php), [Dart and Flutter](https://github.com/disable-0001/barcodes-gg-dart), [TypeScript](https://github.com/Murked/barcodes-js-sdk)
+- [sneaker-price-drop-alert](https://github.com/disable-0001/sneaker-price-drop-alert): a price alert per size for StockX, GOAT and European shops with GitHub Actions
 - [barcode-validator](https://github.com/disable-0001/barcode-validator): check and repair a list of UPC and EAN codes before you ask for prices
 - [sneaker-resale-data](https://github.com/disable-0001/sneaker-resale-data): open CSV tables on StockX asks against retail, size premium and retail prices
 - [Free barcode lookup](https://barcodes.gg/sneaker-barcode-lookup)
